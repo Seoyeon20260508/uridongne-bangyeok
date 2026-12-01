@@ -54,43 +54,24 @@ FT.Results = (function () {
     n.querySelector('#rScene').onclick = () => cutscenes(G, () => show(G));
   }
 
-  // ---------- 일상 회복 컷씬: 시설별 일러스트 (이모티콘 없음) ----------
-  // keys = 그 시설과 관련된 정책. 하나라도 썼으면 일상이 회복된 모습, 아니면 회복이 늦어진 모습을 보여 준다.
-  const PANELS = [
-    { id: 'school', keys: ['dist'], chars: ['w_teacher', 'haneul'], good: '교실에 아이들의 웃음소리가 돌아왔어요. 거리두기로 접촉을 줄인 덕분입니다.', bad: '학교는 오랫동안 문을 닫아야 했습니다. 접촉 줄이기가 부족했어요.' },
-    { id: 'hospital', keys: ['bed', 'treat'], chars: ['mina'], good: '병상에 여유가 생기자 의료진도 숨을 돌립니다. 병상 확충과 치료제가 큰 힘이 되었어요.', bad: '병원은 한계까지 몰렸습니다. 병상을 늘리거나 치료제를 쓰는 선택지가 있었어요.' },
-    { id: 'health', keys: ['test', 'vacc', 'mask'], chars: ['w_hcw'], good: '검사와 접종 줄이 줄어들며 보건소가 한가해졌어요. 조기 발견과 면역이 마을을 지켰습니다.', bad: '보건소는 감염자를 놓쳤습니다. 검사와 백신, 마스크 캠페인이 곡선을 눌렀을 거예요.' },
-    { id: 'diner', keys: ['dist'], chars: ['w_diner', 'w_cafe'], good: '식당과 카페에 손님이 돌아와 다시 북적입니다. 일찍 곡선을 누른 덕분에 영업 제한도 짧았어요.', bad: '식당가는 감염 확산 때문에 오래 문을 닫았습니다.' },
-    { id: 'shops', keys: ['mask', 'dist'], chars: ['w_mart', 'w_pharm'], good: '마트와 약국에 손님이 안심하고 찾아옵니다. 위생 수칙이 자리 잡았어요.', bad: '상가는 불안 속에 손님이 줄었습니다. 마스크와 위생 안내가 부족했어요.' },
-    { id: 'leisure', keys: ['dist'], chars: ['w_trainer'], good: '헬스장이 다시 열리고 공원에도 사람들이 돌아왔어요. 위험한 곳부터 단계적으로 제한한 덕분입니다.', bad: '헬스장은 오랫동안 문을 닫았고, 공원도 한산했습니다.' },
-    { id: 'company', keys: ['remote'], chars: ['w_office'], good: '재택근무로 출퇴근 접촉이 줄었고, 일상 복귀도 부드러웠어요.', bad: '사무실 집단 감염이 이어졌습니다. 재택근무를 쓸 수도 있었어요.' },
-    { id: 'subway', keys: ['transit', 'travel'], chars: ['w_staff'], good: '승강장의 혼잡이 풀리고 승객들이 간격을 두고 줄을 섭니다. 이동 관리가 효과를 냈어요.', bad: '출퇴근 시간 승강장은 늘 붐볐습니다. 외부 유입과 혼잡을 줄일 정책이 있었어요.' },
-    { id: 'city', keys: ['grant', 'income', 'debt'], chars: ['w_clerk'], good: '재난지원금과 소득 지원, 부채 구제가 주민들에게 큰 힘이 되었어요. 경제도 서서히 회복됩니다.', bad: '경제 회복이 더뎠습니다. 지원 정책이 필요했을지도 몰라요.' }
-  ];
-
-  function used(G, keys) {
-    return keys.some(k => k === 'bed' ? G.policy.bedsBought > 0 : k === 'debt' ? G.policy.debtBought > 0 : k === 'grant' ? G.grantsUsed > 0 : (G.policy.used[k] || 0) > 0);
-  }
-
+  // ---------- 일상 회복 컷씬: 시설별 일러스트 (상태·대사는 endings.js 가 플레이 기록에서 계산) ----------
   function cutscenes(G, back) {
-    const list = G.collapsed ? [{ dead: true }] : PANELS;
+    const list = G.collapsed ? [{ dead: true }] : FT.Endings.build(G);
     let i = 0;
     const n = UI().make('');
     UI().show(n);
     function render() {
       const p = list[i];
-      let id, good, text, title, chars = p.chars, quote = '';
+      let id, good, text, title, chars = p.chars, quote = '', state = '';
       if (p.dead) { const c = FT.COLLAPSE_SCENE; id = 'dead'; good = false; text = c.lines.map(l => l.text).join(' '); title = c.title; }
       else {
-        const b = FT.Map.get(p.id); id = p.id; good = used(G, p.keys);
-        title = b.name + (good ? ' — 일상 회복' : ' — 회복 지연'); text = good ? p.good : p.bad;
-        const w = FT.Workers.forBuilding(p.id)[0];                                    // 그 시설 사람의 마지막 반응
-        if (w) { const r = FT.Workers.react(w, G); quote = '<p class="worker ' + r.mood + '"><span class="who">' + w.name + '</span><span class="say">“' + r.text + '”</span></p>'; }
+        id = p.id; good = p.good; state = p.state; title = p.title + '';  text = p.text;
+        if (p.quote) quote = '<p class="worker ' + p.quote.mood + '"><span class="who">' + p.quote.name + '</span><span class="say">“' + p.quote.text + '”</span></p>';
       }
       n.innerHTML = '<h2>' + title + ' (' + (i + 1) + '/' + list.length + ')</h2><canvas class="sceneCanvas"></canvas><p>' + text + '</p>' + quote +
         '<div class="row right"><button class="alt" id="cBack">결과로</button><button class="alt" id="cPrev"' + (i ? '' : ' disabled') +
         '>◀ 이전</button><button id="cNext"' + (i + 1 < list.length ? '' : ' disabled') + '>다음 ▶</button></div>';
-      FT.Cutscene.play(n.querySelector('canvas'), { id, good, chars });
+      FT.Cutscene.play(n.querySelector('canvas'), { id, good, chars, state });
       n.querySelector('#cBack').onclick = back;
       n.querySelector('#cPrev').onclick = () => { i--; render(); };
       n.querySelector('#cNext').onclick = () => { i++; render(); };

@@ -70,11 +70,14 @@
     busy = true; setPlay(false);
     const picked = FT.Workers.pick(G);                       // 이번 단계에서 정책 영향을 가장 크게 받은 사람
     const sum = G.phase < 3 ? FT.Summary.build(G) : null;   // 단계 종료 요약(단계가 넘어가기 전에 계산)
+    const br = FT.Briefing.build(G);                         // 이번 단계의 뉴스 브리핑 (advancePhase 가 기록을 지우기 전)
     const st = FT.Variants.style(G);                          // 이번 단계의 정책 성향
     const refl = G.phase < 3 ? FT.Reflect.build(G) : [];     // 이번 단계에 실제로 한 일 (advancePhase 가 기록을 지우기 전)
     const r = FT.advancePhase(G);
     if (G.ended && !r.collapse) { update(); FT.Results.show(G); return; }
-    const sc = FT.Reflect.inject(FT.Variants.apply(FT.getScene(r.idx, r.grade), r.idx, r.grade, st), refl);
+    const grade = br.grade;                                  // 나쁜 속보가 많으면 더 나쁜 컷씬 (브리핑이 계산)
+    await FT.VN.play(br.lines, { bg: 'news', cast: ['anchor'] });
+    const sc = FT.Reflect.inject(FT.Variants.apply(FT.getScene(r.idx, grade), r.idx, grade, st), refl);
     FT.News.push(G, picked.worker.job + ' ' + picked.worker.name + ': "' + picked.reaction.text + '"' + (picked.reaction.mood === 'neg' ? '!' : ''));
     await FT.Results.scene(sc, G, true, picked.lines);
     if (r.collapse) {

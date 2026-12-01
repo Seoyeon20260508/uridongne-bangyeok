@@ -10,6 +10,7 @@ FT.VN = (function () {
     seojin: { name: '한서진 국장', skin: '#ffe0c2', hair: '#3b2f2f', style: 'bob', outfit: '#ffffff', trim: '#2a6fdb', glasses: true, s: 1 },
     leader: { name: '이장님', skin: '#f5cba7', hair: '#c9c9c9', style: 'short', outfit: '#8d6e63', trim: '#6d4c41', hat: '#6d4c41', s: 1 },
     haneul: { name: '하늘', skin: '#ffe0c2', hair: '#222', style: 'short', outfit: '#ffca28', trim: '#fff', s: 0.82 },
+    anchor: { name: '뉴스 앵커', skin: '#ffe0c2', hair: '#1f1f2e', style: 'bob', outfit: '#2b3a67', trim: '#e53935', s: 1 },
     mina:   { name: '간호사 민아', skin: '#ffe0c2', hair: '#7a4b2a', style: 'bun', outfit: '#f8bbd0', trim: '#fff', cross: true, s: 1 }
   };
 
@@ -60,13 +61,24 @@ FT.VN = (function () {
   }
 
   // ---------- 배경 ----------
-  const SKY = { happy: ['#8fd3ff', '#e8f7ff'], worry: ['#b8c6d6', '#e6ebf0'], panic: ['#5f6b7a', '#98a3b2'], dead: ['#0e1119', '#262a38'], office: ['#f3e5c8', '#fff6e0'] };
+  const SKY = { happy: ['#8fd3ff', '#e8f7ff'], worry: ['#b8c6d6', '#e6ebf0'], panic: ['#5f6b7a', '#98a3b2'], dead: ['#0e1119', '#262a38'], office: ['#f3e5c8', '#fff6e0'], news: ['#16213e', '#2f4f82'] };
   const drops = Array.from({ length: 70 }, () => ({ x: Math.random() * W, y: Math.random() * H, v: 8 + Math.random() * 8 }));
 
   function drawBg(ctx, mood, icon, t) {
     const sk = SKY[mood] || SKY.worry, g = ctx.createLinearGradient(0, 0, 0, H);
     g.addColorStop(0, sk[0]); g.addColorStop(1, sk[1]); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if (mood === 'news') {                                    // 뉴스 스튜디오: 뒤 화면, 로고, 진행 데스크, 하단 속보 띠
+      ctx.fillStyle = '#0d1426'; rr(ctx, 520, 70, 380, 220, 12); ctx.fill();
+      ctx.strokeStyle = '#4fc3f7'; ctx.lineWidth = 3; ctx.beginPath();
+      for (let x = 0; x <= 340; x += 20) { const y = 250 - 70 - Math.sin((x + t * 1.2) / 38) * 28 - x * 0.12; x ? ctx.lineTo(540 + x, y) : ctx.moveTo(540 + x, y); } ctx.stroke();
+      ctx.fillStyle = '#e53935'; rr(ctx, 30, 28, 250, 46, 8); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 24px sans-serif'; ctx.textAlign = 'left'; ctx.fillText('📺 우리 동네 뉴스', 46, 52); ctx.textAlign = 'center';
+      ctx.fillStyle = '#0b1220'; ctx.fillRect(0, 380, W, 160); ctx.fillStyle = '#1e2d52'; ctx.fillRect(0, 380, W, 8);
+      ctx.fillStyle = '#e53935'; ctx.fillRect(0, 346, W, 24); ctx.fillStyle = '#fff'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('LIVE   방역 브리핑 · 감염자 수와 병상 상황을 계속 전해 드립니다', 24 - (t * 0.5) % 40, 358); ctx.textAlign = 'center';
+      return;
+    }
     if (mood === 'office') {                                  // 사무실: 창문과 책상
       ctx.fillStyle = '#9ad0f5'; rr(ctx, 90, 60, 250, 190, 14); ctx.fill();
       ctx.strokeStyle = '#fff'; ctx.lineWidth = 8; ctx.stroke(); ctx.beginPath(); ctx.moveTo(215, 60); ctx.lineTo(215, 250); ctx.moveTo(90, 155); ctx.lineTo(340, 155); ctx.stroke();

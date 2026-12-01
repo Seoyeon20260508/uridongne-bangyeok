@@ -13,7 +13,7 @@ FT.Cutscene = (function () {
     function frame() {
       t++;
       ctx.save(); ctx.scale(W / 960, H / 540);
-      FT.Illust.draw(ctx, opt.id, opt.good, t, opt.chars);
+      FT.Illust.draw(ctx, opt.id, opt.good, t, opt.chars, opt.state);
       ctx.restore();
       raf = requestAnimationFrame(frame);
     }

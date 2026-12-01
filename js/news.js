@@ -44,5 +44,5 @@ FT.News = (function () {
       '</span><small>' + n.day + '일차</small></div>').join('');
   }
 
-  return { push, policy, check, html };
+  return { push, policy, check, html, parse };
 })();

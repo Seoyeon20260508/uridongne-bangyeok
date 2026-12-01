@@ -9,7 +9,7 @@ FT.newGame = function () {
     day: 0, state: st, policy: FT.newPolicy(),
     budget: 0, econ: 100, boost: 0, econSum: 0, econLoss: 0,
     phase: 0, phaseStarts: [0], phaseDay: 0, phaseOverflow: 0, declineStreak: 0, prevInf: FT.infected(st),
-    grades: [], collapsed: false, ended: false, grantsUsed: 0, news: {}, overflowDays: 0, peakInf: 0, peakDay: 0, burst: 0, lockDays: 0, fatigueSum: 0, econMin: 100,
+    grades: [], collapsed: false, ended: false, grantsUsed: 0, news: {}, overflowDays: 0, peakInf: 0, peakDay: 0, burst: 0, lockDays: 0, strictDays: 0, fatigueSum: 0, econMin: 100,
     base: { state: FT.cloneState(st) }, hist: [], baseHist: [], events: []
   };
   G.hist.push(FT.snap(G.state, G));
@@ -57,6 +57,7 @@ FT.stepDay = function (G) {
   FT.addImports(G.state, (FT.P.importRate + G.burst) * eff.importMult);
   FT.fatigueStep(G.policy);
   G.fatigueSum += G.policy.fatigue; if (G.policy.dist >= 3) G.lockDays++;
+  if (G.policy.dist >= 2) G.strictDays++;
   G.day++; G.phaseDay++;
   if (G.state.overflow) { G.phaseOverflow++; G.overflowDays++; }
   if (FT.infected(G.state) > G.peakInf) { G.peakInf = FT.infected(G.state); G.peakDay = G.day; }

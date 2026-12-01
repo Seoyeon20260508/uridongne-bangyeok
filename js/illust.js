@@ -53,9 +53,9 @@ FT.Illust = (function () {
   scenes.school = (ctx, good, t, ch) => {
     ctx.fillStyle = '#f6e9cf'; ctx.fillRect(0, 0, 960, 540); ctx.fillStyle = '#d2a679'; ctx.fillRect(0, 420, 960, 120);
     windowView(ctx, 60, 60, 240, 190, good, t);
-    rr(ctx, 360, 50, 400, 190, 8, '#2f5d4a', '#9a6b3d'); text(ctx, good ? '오늘도 즐거운 수업!' : '휴교 안내', 560, 110, 34, '#f4f4e8', true);
-    text(ctx, good ? '손 씻기 · 마스크 · 거리두기' : '원격수업으로 전환합니다', 560, 170, 22, '#cfe6d8');
-    rr(ctx, 790, 70, 120, 150, 6, '#c9a26d', '#8a6a3d'); if (!good) sign(ctx, '휴교', 805, 100, 90, 44, '#e53935', '#fff', 26);
+    rr(ctx, 360, 50, 400, 190, 8, '#2f5d4a', '#9a6b3d'); text(ctx, good ? '오늘도 즐거운 수업!' : FT.Illust.afraid ? '결석이 늘고 있어요' : '휴교 안내', 560, 110, 34, '#f4f4e8', true);
+    text(ctx, good ? '손 씻기 · 마스크 · 거리두기' : FT.Illust.afraid ? '빈 자리가 늘었어요' : '원격수업으로 전환합니다', 560, 170, 22, '#cfe6d8');
+    rr(ctx, 790, 70, 120, 150, 6, '#c9a26d', '#8a6a3d'); if (!good && !FT.Illust.afraid) sign(ctx, '휴교', 805, 100, 90, 44, '#e53935', '#fff', 26);
     for (let r = 0; r < 2; r++) for (let c = 0; c < 4; c++) {
       const x = 150 + c * 190, y = 360 + r * 80;
       if (good) fig(ctx, x, y - 6, COLS[(r * 4 + c) % 6], 0.8 + r * 0.1, { mask: true, hop: Math.abs(Math.sin(t / 12 + c)) * (r ? 2 : 0) });
@@ -117,12 +117,12 @@ FT.Illust = (function () {
     sign(ctx, '마트', 100, 40, 220, 60, '#4caf6a', '#fff', 32); sign(ctx, '약국', 640, 40, 220, 60, '#5a9bd4', '#fff', 32);
     [[70, '#4caf6a'], [610, '#5a9bd4']].forEach(([x, c]) => { rr(ctx, x, 120, 280, 280, 10, '#fffdf5', c);
       for (let r = 0; r < 3; r++) { ctx.fillStyle = c; ctx.fillRect(x + 20, 170 + r * 70, 240, 8); for (let k = 0; k < 6; k++) rr(ctx, x + 28 + k * 38, 140 + r * 70, 28, 28, 6, ['#f78fb3', '#ffd166', '#a0e0a0', '#9ad0f5'][(k + r) % 4]); } });
-    if (!good) { ctx.fillStyle = 'rgba(80,80,90,.85)'; ctx.fillRect(610, 200, 280, 200); sign(ctx, '잠시 쉽니다', 650, 270, 200, 50, '#fff', '#555', 24); }
+    if (!good && !FT.Illust.afraid) { ctx.fillStyle = 'rgba(80,80,90,.85)'; ctx.fillRect(610, 200, 280, 200); sign(ctx, '잠시 쉽니다', 650, 270, 200, 50, '#fff', '#555', 24); }
     for (let i = 0; i < (good ? 4 : 1); i++) fig(ctx, 190 + i * 100, 470, COLS[i], 0.95, { mask: true });
     who(ctx, ch[0] || 'w_mart', 470, 500, good ? 'happy' : 'worry', t, 0.44);
     who(ctx, ch[1] || 'w_pharm', 790, 500, good ? 'happy' : 'sad', t, 0.44);
   };
 
   return { scenes, rr, circ, text, sign, fig, who, windowView, COLS,
-    draw: (ctx, id, good, t, chars) => { const f = scenes[id]; if (f) f(ctx, good, t, chars || []); } };
+    draw: (ctx, id, good, t, chars, state) => { FT.Illust.afraid = state === 'afraid'; const f = scenes[id]; if (f) f(ctx, good, t, chars || []); } };
 })();

@@ -13,7 +13,8 @@ globalThis.FT = globalThis.FT || {};
       ctx.fillStyle = '#444'; ctx.fillRect(x, 330, 80, 14); ctx.strokeStyle = '#555'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(x + 70, 330); ctx.lineTo(x + 76, 250); ctx.stroke(); rr(ctx, x + 56, 232, 40, 26, 5, '#333');
       if (good) fig(ctx, x + 38, 330, COLS[i], 0.9, { hop: Math.abs(Math.sin(t / 5 + i)) * 4 });
     });
-    if (!good) { ctx.strokeStyle = '#999'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(0, 440); ctx.lineTo(480, 120); ctx.moveTo(0, 120); ctx.lineTo(480, 440); ctx.stroke(); sign(ctx, '휴관', 190, 230, 100, 50, '#e53935', '#fff', 30); }
+    if (!good && FT.Illust.afraid) sign(ctx, '이용 회원 없음', 140, 230, 200, 50, '#777', '#fff', 26);
+    if (!good && !FT.Illust.afraid) { ctx.strokeStyle = '#999'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(0, 440); ctx.lineTo(480, 120); ctx.moveTo(0, 120); ctx.lineTo(480, 440); ctx.stroke(); sign(ctx, '휴관', 190, 230, 100, 50, '#e53935', '#fff', 30); }
     [[560, 300, 1], [830, 330, 0.9]].forEach(([x, y, s]) => {      // 공원 나무
       ctx.fillStyle = '#8a5a3a'; ctx.fillRect(x - 10 * s, y, 20 * s, 90 * s); circ(ctx, x, y - 10 * s, 60 * s, '#4caf6a'); circ(ctx, x - 40 * s, y + 20 * s, 40 * s, '#5fc57a'); circ(ctx, x + 40 * s, y + 20 * s, 40 * s, '#5fc57a');
     });
