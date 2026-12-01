@@ -1,0 +1,9 @@
+.logs/
+session-notes.md
+game-plan.md
+CLAUDE.md
+tests/
+brick-breaker/
+node_modules/
+.venv/
+*.tgz

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flatten the Curve — 우리 동네 방역 본부</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="top">
+    <h1>🏘️ 우리 동네 방역 본부</h1>
+    <div class="chips">
+      <span class="chip" id="hDay" title="경과 일수">📅 0일</span>
+      <span class="chip" id="hBudget" title="예산 (하루 수입 − 유지비)">💰 0</span>
+      <span class="chip" id="hEcon" title="경제 지수 (100이 평상시)">📈 100</span>
+      <span class="chip" id="hDead" title="누적 사망자(D)">🕯️ 0명</span>
+      <span class="chip" id="hTired" title="정책 피로: 강한 제한이 오래 이어지면 시민이 지쳐 접촉 줄이기 효과가 떨어집니다">😮‍💨 피로 0%</span>
+      <span class="chip" id="hRt" title="실효재생산수 Rt: 1보다 크면 확산, 작으면 감소">Rt 0.0</span>
+    </div>
+  </header>
+
+  <div id="phasebar"></div>
+
+  <main>
+    <section id="left">
+      <canvas id="map" width="820" height="560"></canvas>
+      <div id="legend"></div>
+      <div class="card" id="picked"></div>
+      <div id="hint">건물을 클릭하거나 「포괄적 정책」 버튼으로 정책을 조정하세요.</div>
+    </section>
+    <aside id="right">
+      <div class="card" id="budget"></div>
+      <div class="card">
+        <h3>🦠 감염 곡선 <small>지금 앓고 있는 사람 수</small></h3>
+        <div class="gdesc">가로 = 날짜, 세로 = 감염자 수. <b>곡선이 낮고 완만할수록 좋습니다.</b></div>
+        <div class="cnote" id="chartNote"></div>
+        <canvas id="chartInf"></canvas>
+        <div class="gsum" id="infSum"></div>
+      </div>
+      <div class="card">
+        <h3>🏥 중증자(I2)와 병상 <small>입원이 필요한 사람 vs 병상 수</small></h3>
+        <div class="gdesc">보라 곡선이 <b>빨간 점선(병상 수)</b>을 넘으면 치료받지 못해 사망이 크게 늘어납니다. 넘은 부분은 빨갛게 칠해집니다.</div>
+        <canvas id="chartSev"></canvas>
+        <div class="gsum" id="sevSum"></div>
+      </div>
+      <div class="card" id="comp"></div>
+      <div class="card" id="log"></div>
+    </aside>
+  </main>
+
+  <footer id="controls">
+    <button id="bPlay">▶ 시작</button>
+    <button class="spd" data-s="1">×1</button>
+    <button class="spd" data-s="2">×2</button>
+    <button class="spd" data-s="4">×4</button>
+    <button id="bGlobal">🏘️ 포괄적 정책</button>
+    <button id="bHelp">❓ 용어 도움말</button>
+  </footer>
+
+  <div id="modal" hidden><div id="modalBox"></div></div>
+
+  <script src="js/model.js"></script>
+  <script src="js/policy.js"></script>
+  <script src="js/news.js"></script>
+  <script src="js/budget.js"></script>
+  <script src="js/workers.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/explain.js"></script>
+  <script src="js/guard.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/phase.js"></script>
+  <script src="js/quizdata.js"></script>
+  <script src="js/quizdata2.js"></script>
+  <script src="js/scenes.js"></script>
+  <script src="js/buildings.js"></script>
+  <script src="js/roads.js"></script>
+  <script src="js/people.js"></script>
+  <script src="js/minimap.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/vn.js"></script>
+  <script src="js/chars.js"></script>
+  <script src="js/illust.js"></script>
+  <script src="js/illust2.js"></script>
+  <script src="js/cutscene.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/summary.js"></script>
+  <script src="js/voices.js"></script>
+  <script src="js/reflect.js"></script>
+  <script src="js/variants.js"></script>
+  <script src="js/results.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
